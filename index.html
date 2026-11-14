@@ -245,9 +245,9 @@
 
     <div class="section-card">
       <h3><span class="icon">🧠</span> 2. On-Device Biometric Face Recognition</h3>
-      <p>Kipik utilizes lightweight on-device machine learning models (MobileFaceNet and Face Landmark Alignment) to detect and group family members:</p>
+      <p>Kipik utilizes lightweight on-device machine learning models (GhostFaceNet-V2 and Face Landmark Alignment) to detect and group family members:</p>
       <ul>
-        <li><strong>Local Inferences Only:</strong> All face detection, 5-point landmark eye alignment, and 192-dimensional floating-point embedding computations are executed 100% on-device inside background Dart Isolates and native threads.</li>
+        <li><strong>Local Inferences Only:</strong> All face detection, 5-point landmark eye alignment, and 512-dimensional floating-point embedding computations are executed 100% on-device inside background Dart Isolates and native threads.</li>
         <li><strong>Encapsulated Sandbox Storage:</strong> Reference embeddings and aligned 112x112 pixel face crops are stored strictly in the application’s private SQLite database (<code>family_curator.db</code>) within internal app sandbox storage.</li>
         <li><strong>No Cloud AI APIs:</strong> The application does not interface with any cloud vision APIs, external model hosts, or remote machine learning services.</li>
       </ul>
@@ -268,16 +268,16 @@
       <h3><span class="icon">🔄</span> 4. Foreground Service Justification (Data Sync)</h3>
       <p>Kipik declares the <code>FOREGROUND_SERVICE_DATA_SYNC</code> permission to perform continuous offline WhatsApp media backlog scanning in the background:</p>
       <ul>
-        <li><strong>User-Initiated:</strong> The background scanning service only starts when you tap "Start Continuous Scan".</li>
+        <li><strong>User-Initiated:</strong> The background scanning service only starts when you tap "Start First Scan" or "Start Full Scan".</li>
         <li><strong>Persistent Visibility:</strong> While active, the service displays a mandatory, non-dismissible notification stating <em>"Scanning WhatsApp Media..."</em> with real-time percentage progress.</li>
-        <li><strong>Immediate Control:</strong> The notification contains direct, interactive <em>Pause</em> and <em>Stop</em> action buttons allowing you to halt processing at any moment.</li>
+        <li><strong>Immediate Control:</strong> The notification contains direct, interactive <em>Pause</em> (or <em>Resume</em>) and <em>Stop</em> action buttons allowing you to pause, resume, or halt processing at any moment.</li>
         <li><strong>100% Offline:</strong> No network synchronization occurs during foreground service execution.</li>
       </ul>
     </div>
 
     <div class="section-card">
       <h3><span class="icon">💳</span> 5. In-App Purchases &amp; Google Play Billing</h3>
-      <p>Kipik offers an optional one-time lifetime Pro unlock (<code>family_curator_pro_lifetime</code>) via the official Google Play Billing library:</p>
+      <p>Kipik offers an optional one-time lifetime Pro unlock (<code>kipik_pro_lifetime</code>) via the official Google Play Billing library:</p>
       <ul>
         <li>All billing transactions are handled exclusively through secure local inter-process communication (IPC) with the Google Play Store app.</li>
         <li>Kipik does not collect, receive, or store your payment details, credit card numbers, billing addresses, or Google account credentials.</li>
