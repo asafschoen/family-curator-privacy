@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kipik — גישה מוקדמת (בטא סגורה)</title>
+  <meta name="description" content="הצטרפו לבטא הסגורה של Kipik: גיבוי תמונות וסרטוני משפחה מוואטסאפ 100% אופליין על הטלפון, עם גישת Pro מלאה בחינם לבודקים.">
+  <meta property="og:title" content="Kipik — גישה מוקדמת (בטא סגורה) | Early Access">
+  <meta property="og:description" content="סריקת וואטסאפ 100% אופליין, זיהוי פנים פרטי על המכשיר ושמירה לגלריה עם תאריכי הצילום המקוריים — גישת Pro מלאה בחינם לבודקי הבטא.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://asafschoen.github.io/family-curator-privacy/beta/">
+  <meta property="og:image" content="https://asafschoen.github.io/family-curator-privacy/beta/og_banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kipik — גישה מוקדמת (בטא סגורה)">
+  <meta name="twitter:description" content="גיבוי תמונות משפחה מוואטסאפ 100% אופליין על הטלפון — גישת Pro מלאה בחינם לבודקים.">
+  <meta name="twitter:image" content="https://asafschoen.github.io/family-curator-privacy/beta/og_banner.png">
+  <link rel="icon" type="image/png" href="../app_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1329;
+      --card-bg: rgba(23, 37, 84, 0.55);
+      --card-border: rgba(56, 189, 248, 0.18);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-body: #cbd5e1;
+      --teal: #14b8a6;
+      --teal-strong: #0d9488;
+      --teal-bg: rgba(20, 184, 166, 0.14);
+      --teal-border: rgba(20, 184, 166, 0.35);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.11);
+      --amber-border: rgba(251, 191, 36, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Heebo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      padding: 18px 16px 56px;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 46%),
+        radial-gradient(circle at 85% 60%, rgba(20, 184, 166, 0.12), transparent 52%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .container {
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .platform-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .lang-btn {
+      appearance: none;
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: var(--blue);
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .app-icon {
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      color: #5eead4;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .pitch {
+      font-size: 0.96rem;
+      color: var(--text-body);
+      margin-bottom: 14px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--card-border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .callout {
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .callout-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #fef3c7;
+    }
+
+    .callout-icon {
+      font-size: 1.15rem;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .card.is-highlighted {
+      border-color: var(--teal-border);
+      box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.2), 0 10px 26px rgba(13, 148, 136, 0.14);
+    }
+
+    .card.is-done {
+      border-color: rgba(34, 197, 94, 0.42);
+      background: rgba(20, 83, 45, 0.22);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: var(--blue-bg);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card.is-done .step-num {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #86efac;
+    }
+
+    .card.is-highlighted .step-num {
+      background: var(--teal-bg);
+      border-color: var(--teal);
+      color: #5eead4;
+    }
+
+    .card h2 {
+      font-size: 1.07rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .status-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-pill-ready {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .status-pill-done {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .card p {
+      font-size: 0.91rem;
+      color: var(--text-body);
+      margin-bottom: 13px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 0.97rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-strong) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(20, 184, 166, 0.32);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 24px rgba(20, 184, 166, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(30, 41, 59, 0.95);
+      border-color: var(--blue);
+    }
+
+    .btn-muted {
+      background: rgba(15, 23, 42, 0.55);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.28);
+      box-shadow: none;
+    }
+
+    .step-cue {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #bbf7d0;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .step-cue.visible {
+      display: block;
+    }
+
+    .reset-link {
+      display: inline-block;
+      margin-top: 6px;
+      background: none;
+      border: none;
+      padding: 0;
+      color: #93c5fd;
+      font-family: inherit;
+      font-size: 0.78rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .sub-link-wrap {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sub-link-wrap a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .pro-card {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.14) 0%, rgba(23, 37, 84, 0.6) 100%);
+      border: 1px solid var(--teal-border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .pro-card h2 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #5eead4;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pro-card p {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      margin-bottom: 8px;
+    }
+
+    .pro-card .safe-note {
+      font-size: 0.82rem;
+      color: #fde68a;
+      margin-bottom: 0;
+    }
+
+    .mode-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .mode-panel h2 {
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .mode-panel p {
+      font-size: 0.94rem;
+      color: var(--text-body);
+      margin-bottom: 16px;
+    }
+
+    .footer-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 15px 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .footer-actions a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-actions a:hover {
+      text-decoration: underline;
+    }
+
+    .android-note {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span class="platform-pill" data-i18n="platformBadge">🤖 Android • בטא סגורה</span>
+      <button type="button" id="langToggle" class="lang-btn" aria-label="Switch language">English</button>
+    </div>
+
+    <header class="hero">
+      <img src="../app_icon.png" alt="Kipik" class="app-icon">
+      <div>
+        <span class="eyebrow" data-i18n="eyebrow">גישה מוקדמת • הרשמה בדקה</span>
+      </div>
+      <h1 data-i18n="heroTitle">Kipik — גישה מוקדמת (בטא סגורה)</h1>
+      <p class="pitch" data-i18n="heroPitch">
+        מוצאת ומגבה תמונות וסרטונים של המשפחה מוואטסאפ אל הגלריה — עם תאריכי הצילום המקוריים ולגמרי על המכשיר.
+      </p>
+      <div class="trust-row">
+        <span class="trust-chip" data-i18n="badgeOffline">🔒 100% אופליין</span>
+        <span class="trust-chip" data-i18n="badgeCopyOnly">📁 העתקה בלבד</span>
+        <span class="trust-chip" data-i18n="badgeDates">📅 תיקון תאריכים</span>
+      </div>
+    </header>
+
+    <div id="gmailCallout" class="callout callout-amber">
+      <span class="callout-icon" aria-hidden="true">💡</span>
+      <div data-i18n-html="gmailReminder">
+        <strong>חשוב:</strong> ודאו שאתם מחוברים בדפדפן לאותו חשבון <strong>Gmail</strong> שמחובר אצלכם ל-Google Play בטלפון.
+      </div>
+    </div>
+
+    <main id="betaOpenFlow">
+      <section id="step1Card" class="card is-highlighted">
+        <div class="card-header">
+          <div class="step-title-wrap">
+            <span class="step-num" id="step1Num">1</span>
+            <h2 data-i18n="step1Title">שלב 1: מצטרפים לקבוצת הבודקים</h2>
+          </div>
+          <span id="step1Badge" class="status-pill status-pill-ready" data-i18n="step1Badge">התחילו כאן</span>
+        </div>
+        <p data-i18n="step1Desc">
+          קבוצה שקטה לחלוטין (אפס מיילים וספאם) — Google Play מבקשת חברות בקבוצה כדי לפתוח לכם את דף ההורדה.
+        </p>
+        <a
+          id="step1Btn"
+          class="btn btn-primary"
+          href="https://groups.google.com/g/kipik-app-testers"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="step1Cta"
+        >
+          הצטרפות לקבוצת הבודקים
+        </a>
+        <div id="step1Cue" class="step-cue" role="status">
+          <div data-i18n="step1CueText">נפתח! לחצו "הצטרף לקבוצה" (Join group) וחזרו לכאן לשלב 2.</div>
+          <button type="button" id="resetStep1Btn" class="reset-link" data-i18n="resetStep1">ביטול סימון שלב 1</button>
+        </div>
+      </section>
+
+      <section id="step2Card" class="card">
+        <div class="card-header">
+          <div class="step-title-wrap">
+            <span class="step-num">2</span>
+            <h2 data-i18n="step2Title">שלב 2: מאשרים בטא ומורידים מ-Google Play</h2>
+          </div>
+        </div>
+        <p data-i18n="step2Desc">
+          אחרי שהצטרפתם לקבוצה, לחצו כאן כדי לאשר השתתפות בבטא ("Become a tester") ולהתקין את Kipik מהחנות.
+        </p>
+        <a
+          id="step2Btn"
+          class="btn btn-secondary"
+          href="https://play.google.com/apps/testing/com.kipik.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="step2Cta"
+        >
+          אישור והורדה מ-Google Play
+        </a>
+        <div class="sub-link-wrap">
+          <a
+            href="https://play.google.com/store/apps/details?id=com.kipik.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="step2DirectLink"
+          >
+            כבר אישרתם בטא? פתחו ישר בחנות Play
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <section id="betaFullPanel" class="mode-panel hidden">
+      <h2 data-i18n="fullTitle">ההרשמה לבטא הסגורה מלאה כרגע</h2>
+      <p data-i18n="fullDesc">
+        הרשמה לבטא הסגורה מלאה כרגע — Kipik עולה בקרוב ל-Google Play! אם קיבלתם הזמנה אישית בעבר, תוכלו להמשיך ישירות דרך דף החנות.
+      </p>
+      <a
+        class="btn btn-secondary"
+        href="https://play.google.com/store/apps/details?id=com.kipik.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="fullCta"
+      >
+        בדיקה ב-Google Play
+      </a>
+    </section>
+
+    <section id="publicPanel" class="mode-panel hidden">
+      <h2 data-i18n="publicTitle">Kipik זמינה ב-Google Play</h2>
+      <p data-i18n="publicDesc">
+        גבו את תמונות וסרטוני המשפחה מוואטסאפ לגלריה — 100% אופליין ועם תיקון תאריכי צילום אוטומטי.
+      </p>
+      <a
+        class="btn btn-primary"
+        href="https://play.google.com/store/apps/details?id=com.kipik.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="publicCta"
+      >
+        הורדה מ-Google Play
+      </a>
+    </section>
+
+    <section id="proGiftCard" class="pro-card">
+      <h2 data-i18n="proTitle">🎁 גישת Pro מלאה בחינם לבודקים</h2>
+      <p data-i18n-html="proDesc">
+        באפליקציה יש 50 שמירות מהירות בחינם להתנסות. כשתרצו להוסיף עוד בני משפחה או לגבות מאות תמונות בקליק, לחצו על <strong>"שדרוג ל-Kipik Pro"</strong> וגוגל תציג כרטיס בדיקה חינמי (<strong>"לא תחויבו"</strong> / You won't be charged).
+      </p>
+      <p class="safe-note" data-i18n="proSafetyNote">
+        אם בטעות מופיע חיוב אמיתי במקום כרטיס בדיקה — אל תשלמו, פשוט שלחו הודעה לאסף ונפעיל מיידית.
+      </p>
+    </section>
+
+    <footer class="footer-card">
+      <div data-i18n="feedbackPrompt">נתקלתם בבאג או שיש לכם רעיון לשיפור?</div>
+      <div class="footer-actions">
+        <a href="mailto:kipik.app@gmail.com" data-i18n="feedbackEmail">✉️ kipik.app@gmail.com</a>
+        <a href="https://asafschoen.github.io/family-curator-privacy/" target="_blank" rel="noopener noreferrer" data-i18n="privacyLink">🔒 מדיניות פרטיות</a>
+      </div>
+      <div class="android-note" data-i18n="androidNote">זמין למכשירי Android בלבד • 100% אופליין ללא חיבור לאינטרנט</div>
+    </footer>
+  </div>
+
+  <script>
+    // Mode switch:
+    // 'open'   -> Closed Beta 2-step onboarding (Google Group + Play Beta Opt-in)
+    // 'full'   -> Closes public group joining cleanly once ~20 testers reached
+    // 'public' -> Public Google Play Store landing page after Production launch
+    const BETA_MODE = 'open';
+
+    const STORAGE_KEY_STEP1 = 'kipik_beta_step1_done';
+    const STORAGE_KEY_LANG = 'kipik_beta_lang';
+
+    const TRANSLATIONS = {
+      he: {
+        dir: 'rtl',
+        pageTitle: 'Kipik — גישה מוקדמת (בטא סגורה)',
+        toggleLabel: 'English',
+        platformBadge: '🤖 Android • בטא סגורה',
+        platformBadgePublic: '🤖 Android • Google Play',
+        eyebrow: 'גישה מוקדמת • הרשמה בדקה',
+        eyebrowFull: 'בטא סגורה • סבב נוכחי מלא',
+        eyebrowPublic: 'זמין להורדה • Android',
+        heroTitle: 'Kipik — גישה מוקדמת (בטא סגורה)',
+        heroTitlePublic: 'Kipik — גיבוי תמונות משפחה מוואטסאפ',
+        heroPitch: 'מוצאת ומגבה תמונות וסרטונים של המשפחה מוואטסאפ אל הגלריה — עם תאריכי הצילום המקוריים ולגמרי על המכשיר.',
+        badgeOffline: '🔒 100% אופליין',
+        badgeCopyOnly: '📁 העתקה בלבד',
+        badgeDates: '📅 תיקון תאריכים',
+        gmailReminder: '<strong>חשוב:</strong> ודאו שאתם מחוברים בדפדפן לאותו חשבון <strong>Gmail</strong> שמחובר אצלכם ל-Google Play בטלפון.',
+        step1Title: 'שלב 1: מצטרפים לקבוצת הבודקים',
+        step1Badge: 'התחילו כאן',
+        step1BadgeDone: '✓ בוצע',
+        step1Desc: 'קבוצה שקטה לחלוטין (אפס מיילים וספאם) — Google Play מבקשת חברות בקבוצה כדי לפתוח לכם את דף ההורדה.',
+        step1Cta: 'הצטרפות לקבוצת הבודקים',
+        step1CueText: "נפתח! לחצו 'הצטרף לקבוצה' (Join group) וחזרו לכאן לשלב 2.",
+        resetStep1: 'ביטול סימון שלב 1',
+        step2Title: 'שלב 2: מאשרים בטא ומורידים מ-Google Play',
+        step2Desc: 'אחרי שהצטרפתם לקבוצה, לחצו כאן כדי לאשר השתתפות בבטא ("Become a tester") ולהתקין את Kipik מהחנות.',
+        step2Cta: 'אישור והורדה מ-Google Play',
+        step2DirectLink: 'כבר אישרתם בטא? פתחו ישר בחנות Play',
+        fullTitle: 'ההרשמה לבטא הסגורה מלאה כרגע',
+        fullDesc: 'הרשמה לבטא הסגורה מלאה כרגע — Kipik עולה בקרוב ל-Google Play! אם כבר הצטרפתם בעבר, תוכלו להמשיך ישירות לדף החנות.',
+        fullCta: 'פתיחה ב-Google Play',
+        publicTitle: 'Kipik זמינה ב-Google Play',
+        publicDesc: 'גבו את תמונות וסרטוני המשפחה מוואטסאפ לגלריה — 100% אופליין ועם תיקון תאריכי צילום אוטומטי.',
+        publicCta: 'הורדה מ-Google Play',
+        proTitle: '🎁 גישת Pro מלאה בחינם לבודקים',
+        proDesc: 'באפליקציה יש 50 שמירות מהירות בחינם להתנסות. כשתרצו להוסיף עוד בני משפחה או לגבות מאות תמונות בקליק, לחצו על <strong>"שדרוג ל-Kipik Pro"</strong> וגוגל תציג כרטיס בדיקה חינמי (<strong>"לא תחויבו"</strong> / You won\'t be charged).',
+        proSafetyNote: 'אם בטעות מופיע חיוב אמיתי במקום כרטיס בדיקה — אל תשלמו, פשוט שלחו הודעה לאסף ונפעיל מיידית.',
+        feedbackPrompt: 'נתקלתם בבאג או שיש לכם רעיון לשיפור?',
+        feedbackEmail: '✉️ kipik.app@gmail.com',
+        privacyLink: '🔒 מדיניות פרטיות',
+        androidNote: 'זמין למכשירי Android בלבד • 100% אופליין ללא חיבור לאינטרנט'
+      },
+      en: {
+        dir: 'ltr',
+        pageTitle: 'Kipik — Closed Beta Early Access',
+        toggleLabel: 'עברית',
+        platformBadge: '🤖 Android • Closed Beta',
+        platformBadgePublic: '🤖 Android • Google Play',
+        eyebrow: 'Early Access • Takes ~1 minute',
+        eyebrowFull: 'Closed Beta • Cohort Full',
+        eyebrowPublic: 'Available Now • Android',
+        heroTitle: 'Kipik — Early Access (Closed Beta)',
+        heroTitlePublic: 'Kipik — Private Family Photo Backup',
+        heroPitch: 'Finds and rescues family photos & videos from WhatsApp to your gallery with original capture dates — 100% on-device.',
+        badgeOffline: '🔒 100% Offline',
+        badgeCopyOnly: '📁 Copy-Only',
+        badgeDates: '📅 EXIF Date Fix',
+        gmailReminder: '<strong>Important:</strong> Sign in with the same <strong>Gmail</strong> account used in the Google Play Store on your Android phone.',
+        step1Title: 'Step 1: Join the Testers Group',
+        step1Badge: 'Start here',
+        step1BadgeDone: '✓ Opened',
+        step1Desc: 'Completely silent group (zero emails/spam) — Google Play uses group membership to unlock the beta listing.',
+        step1Cta: 'Join Testers Group',
+        step1CueText: "Opened! Tap 'Join group', then return here for Step 2.",
+        resetStep1: 'Reset Step 1 state',
+        step2Title: 'Step 2: Opt In & Download from Google Play',
+        step2Desc: 'Once you joined the group, tap below to accept the beta ("Become a tester") and install Kipik from Play.',
+        step2Cta: 'Opt In & Download on Google Play',
+        step2DirectLink: 'Already opted in? Open directly in Google Play',
+        fullTitle: 'Closed Beta Registration Is Currently Full',
+        fullDesc: 'Thank you for your interest! This closed beta cohort is full and Kipik is launching publicly on Google Play soon. Existing testers can still open the Play listing below.',
+        fullCta: 'Open Google Play Listing',
+        publicTitle: 'Kipik Is Live on Google Play',
+        publicDesc: 'Rescue family photos & videos from WhatsApp into your gallery with 100% offline face recognition and automatic EXIF date repair.',
+        publicCta: 'Get It on Google Play',
+        proTitle: '🎁 Free Full Pro Access for Beta Testers',
+        proDesc: 'The free tier includes 50 fast saves. Whenever you want unlimited profiles or batch saves, tap <strong>"Unlock Kipik Pro"</strong> and Google Play will show a free test card (<strong>"You won\'t be charged"</strong>).',
+        proSafetyNote: 'If a real payment prompt ever appears instead of a test card, do not pay — message Asaf and we will enable it right away.',
+        feedbackPrompt: 'Spotted a bug or have feedback?',
+        feedbackEmail: '✉️ kipik.app@gmail.com',
+        privacyLink: '🔒 Privacy Policy',
+        androidNote: 'Android devices only • 100% offline with zero internet permissions'
+      }
+    };
+
+    function getInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('lang');
+      if (q === 'en' || q === 'he') return q;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_LANG);
+        if (saved === 'en' || saved === 'he') return saved;
+      } catch (_) {}
+      return 'he';
+    }
+
+    function isStep1Done() {
+      try {
+        return localStorage.getItem(STORAGE_KEY_STEP1) === '1';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function setStep1Done(done) {
+      try {
+        if (done) {
+          localStorage.setItem(STORAGE_KEY_STEP1, '1');
+        } else {
+          localStorage.removeItem(STORAGE_KEY_STEP1);
+        }
+      } catch (_) {}
+      applyStepState();
+    }
+
+    let currentLang = getInitialLang();
+
+    function applyStepState() {
+      const done = isStep1Done();
+      const step1Card = document.getElementById('step1Card');
+      const step2Card = document.getElementById('step2Card');
+      const step1Num = document.getElementById('step1Num');
+      const step1Badge = document.getElementById('step1Badge');
+      const step1Btn = document.getElementById('step1Btn');
+      const step2Btn = document.getElementById('step2Btn');
+      const step1Cue = document.getElementById('step1Cue');
+      const t = TRANSLATIONS[currentLang];
+
+      if (done) {
+        step1Card.classList.remove('is-highlighted');
+        step1Card.classList.add('is-done');
+        step2Card.classList.add('is-highlighted');
+        step1Num.textContent = '✓';
+        step1Badge.textContent = t.step1BadgeDone;
+        step1Badge.className = 'status-pill status-pill-done';
+        step1Btn.className = 'btn btn-muted';
+        step2Btn.className = 'btn btn-primary';
+        step1Cue.classList.add('visible');
+      } else {
+        step1Card.classList.add('is-highlighted');
+        step1Card.classList.remove('is-done');
+        step2Card.classList.remove('is-highlighted');
+        step1Num.textContent = '1';
+        step1Badge.textContent = t.step1Badge;
+        step1Badge.className = 'status-pill status-pill-ready';
+        step1Btn.className = 'btn btn-primary';
+        step2Btn.className = 'btn btn-secondary';
+        step1Cue.classList.remove('visible');
+      }
+    }
+
+    function applyMode() {
+      const betaOpenFlow = document.getElementById('betaOpenFlow');
+      const betaFullPanel = document.getElementById('betaFullPanel');
+      const publicPanel = document.getElementById('publicPanel');
+      const gmailCallout = document.getElementById('gmailCallout');
+      const proGiftCard = document.getElementById('proGiftCard');
+
+      betaOpenFlow.classList.toggle('hidden', BETA_MODE !== 'open');
+      betaFullPanel.classList.toggle('hidden', BETA_MODE !== 'full');
+      publicPanel.classList.toggle('hidden', BETA_MODE !== 'public');
+      gmailCallout.classList.toggle('hidden', BETA_MODE !== 'open');
+      proGiftCard.classList.toggle('hidden', BETA_MODE === 'public');
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'he';
+      const t = TRANSLATIONS[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+      document.title = t.pageTitle;
+      document.getElementById('langToggle').textContent = t.toggleLabel;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (t[key] !== undefined) {
+          el.innerHTML = t[key];
+        }
+      });
+
+      const eyebrowEl = document.querySelector('.eyebrow');
+      const titleEl = document.querySelector('h1');
+      const platformEl = document.querySelector('.platform-pill');
+      if (BETA_MODE === 'full') {
+        eyebrowEl.textContent = t.eyebrowFull;
+      } else if (BETA_MODE === 'public') {
+        eyebrowEl.textContent = t.eyebrowPublic;
+        titleEl.textContent = t.heroTitlePublic;
+        platformEl.textContent = t.platformBadgePublic;
+      }
+
+      applyStepState();
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      const next = currentLang === 'he' ? 'en' : 'he';
+      try {
+        localStorage.setItem(STORAGE_KEY_LANG, next);
+      } catch (_) {}
+      applyLanguage(next);
+    });
+
+    document.getElementById('step1Btn').addEventListener('click', () => {
+      setStep1Done(true);
+    });
+
+    document.getElementById('resetStep1Btn').addEventListener('click', () => {
+      setStep1Done(false);
+    });
+
+    applyMode();
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
